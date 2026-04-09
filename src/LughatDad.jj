@@ -1,0 +1,66 @@
+options {
+  UNICODE_INPUT = true;
+  STATIC = true;
+}
+
+PARSER_BEGIN(LughatDad)
+import java.util.HashMap;
+
+public class LughatDad {
+    // Member 3's Symbol Table lives here
+    static HashMap<String, Object> symbolTable = new HashMap<>();
+
+    public static void main(String[] args) throws ParseException {
+        // We will change this main method later to test the Lexer, 
+        // but this is the standard setup for the final parser.
+        LughatDad parser = new LughatDad(System.in);
+        parser.program();
+    }
+}
+PARSER_END(LughatDad)
+
+/* ==========================================
+ * PART 1: LEXICAL ANALYZER (MEMBER 1)
+ * ========================================== */
+
+SKIP : { 
+  " " | "\t" | "\n" | "\r" 
+  // TODO: Add skip rule for single-line comments (//)
+}
+
+TOKEN: /* KEYWORDS */
+{
+  < MUTA_GHAYYER: "\u0645\u062a\u063a\u064a\u0631" > /* متغير */
+| < ITBA3: "\u0627\u0637\u0628\u0639" >            /* اطبع */
+| < ETHA: "\u0625\u0630\u0627" >                   /* إذا */
+| < WA_ELLA: "\u0648\u0625\u0644\u0627" >          /* وإلا */
+| < BAYNAMA: "\u0628\u064a\u0646\u0645\u0627" >    /* بينما */
+// TODO: Add keywords for صح (true) and خطأ (false)
+}
+
+TOKEN: /* IDENTIFIERS */
+{
+  // TODO: Define ARABIC_IDENTIFIER using Unicode range \u0600-\u06FF
+  < DUMMY_ID: "dummy1" > 
+}
+
+TOKEN: /* LITERALS & OPERATORS */
+{
+  // TODO: Define NUMBER (integer and float)
+  // TODO: Define STRING
+  // ... (other TODOs)
+  < DUMMY_LITERAL: "dummy2" >
+}
+
+/* ==========================================
+ * PART 2 & 3: PARSER & INTERPRETER (MEMBERS 2 & 3)
+ * ========================================== */
+
+// TODO: Member 2 will translate the BNF grammar here, 
+// and Member 3 will add the Java semantic actions.
+
+// A temporary dummy rule just so the file compiles without errors right now
+void program() : {}
+{
+  <EOF>
+}
